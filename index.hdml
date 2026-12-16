@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiChain | Solusi Supply Chain & Logistik Terpadu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Navigasi Utama -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-600/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-boxes-stacked text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-slate-900">Logi<span class="text-blue-600">Chain</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1">Supply Network</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#tentang" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Konsep Dasar</a>
+                    <a href="#alur" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Alur Rantai Pasok</a>
+                    <a href="#simulasi" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Lacak & Simulasi</a>
+                    <a href="#keunggulan" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Teknologi</a>
+                </nav>
+
+                <!-- Tombol Aksi & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#simulasi" class="hidden sm:inline-flex items-center gap-2 bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm">
+                        <i class="fa-solid fa-radar"></i>
+                        <span>Cek Resi Demo</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#tentang" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Konsep Dasar</a>
+            <a href="#alur" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Alur Rantai Pasok</a>
+            <a href="#simulasi" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Lacak & Simulasi</a>
+            <a href="#keunggulan" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Teknologi</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-slate-900 text-white pt-16 pb-24 lg:pt-24 lg:pb-32">
+        <!-- Dekorasi Latar -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Teks Utama -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-300 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>END-TO-END SUPPLY CHAIN VISIBILITY</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Mengoptimalkan Aliran Barang dari <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Hulu ke Hilir</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        <strong>Supply Chain Management (SCM)</strong> adalah sistem terintegrasi yang mengelola seluruh siklus hidup produk—mulai dari pengadaan bahan baku, manufaktur, pergudangan, hingga distribusi sampai ke tangan konsumen akhir secara efisien.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#alur" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-blue-600/30">
+                            <span>Pelajari Tahapan SCM</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#simulasi" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-all">
+                            <i class="fa-solid fa-magnifying-glass-location text-emerald-400"></i>
+                            <span>Simulasi Tracking</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kartu Dashboard Mini -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-semibold">Metrik Rantai Pasok Global</p>
+                                <h3 class="text-lg font-bold text-white">Performa Operasional Real-Time</h3>
+                            </div>
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-bold rounded-lg">Optimal 98.4%</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/50">
+                                <div class="text-blue-400 mb-1"><i class="fa-solid fa-truck-fast text-xl"></i></div>
+                                <div class="text-2xl font-extrabold text-white">99.2%</div>
+                                <div class="text-xs text-slate-400">Ketepatan Pengiriman</div>
+                            </div>
+                            <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/50">
+                                <div class="text-emerald-400 mb-1"><i class="fa-solid fa-warehouse text-xl"></i></div>
+                                <div class="text-2xl font-extrabold text-white">-24%</div>
+                                <div class="text-xs text-slate-400">Biaya Penyimpanan</div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Simulasi -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span class="text-slate-300">Kapasitas Gudang Utama (Jawa Barat)</span>
+                                <span class="text-blue-400">76% Terisi</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-2.5 rounded-full" style="width: 76%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Konsep Dasar -->
+    <section id="tentang" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="text-blue-600 font-bold text-xs uppercase tracking-widest">Pilar Utama</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Tiga Aliran Penting dalam Supply Chain</h2>
+            <p class="text-slate-600">Keberhasilan rantai pasok bergantung pada sinkronisasi tiga elemen fundamental yang bergerak dua arah di sepanjang jaringan bisnis.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Pilar 1 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">1. Aliran Material (Product Flow)</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Pergerakan fisik barang mulai dari bahan mentah yang dikirim pemasok ke pabrik, diproses menjadi barang jadi, hingga didistribusikan ke pelanggan (termasuk proses retur barang).
+                </p>
+            </div>
+
+            <!-- Pilar 2 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">2. Aliran Informasi (Information Flow)</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Pertukaran data permintaan pasar, kapasitas stok gudang, jadwal pengiriman, dan status pelacakan secara real-time untuk mencegah kelebihan maupun kekurangan stok (bullwhip effect).
+                </p>
+            </div>
+
+            <!-- Pilar 3 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">3. Aliran Finansial (Financial Flow)</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Pengelolaan jadwal pembayaran, syarat kredit, faktur digital, kepemilikan hak atas barang, serta efisiensi biaya operasional di seluruh mata rantai bisnis.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Alur Interaktif (5 Tahapan Supply Chain) -->
+    <section id="alur" class="py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-blue-600 font-bold text-xs uppercase tracking-widest">Siklus Operasional</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">5 Tahapan Utama Rantai Pasok</h2>
+                <p class="text-slate-600">Klik pada setiap tahapan di bawah ini untuk melihat detail aktivitas dan perannya.</p>
+            </div>
+
+            <!-- Tombol Stepper Responsif -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8" id="stage-buttons">
+                <button onclick="selectStage(0)" class="stage-btn active-stage flex flex-col items-center p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-blue-700 transition-all cursor-pointer">
+                    <i class="fa-solid fa-seedling text-2xl mb-2"></i>
+                    <span class="font-bold text-sm">1. Supplier</span>
+                </button>
+                <button onclick="selectStage(1)" class="stage-btn flex flex-col items-center p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition-all cursor-pointer">
+                    <i class="fa-solid fa-industry text-2xl mb-2"></i>
+                    <span class="font-bold text-sm">2. Manufaktur</span>
+                </button>
+                <button onclick="selectStage(2)" class="stage-btn flex flex-col items-center p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition-all cursor-pointer">
+                    <i class="fa-solid fa-warehouse text-2xl mb-2"></i>
+                    <span class="font-bold text-sm">3. Pergudangan</span>
+                </button>
+                <button onclick="selectStage(3)" class="stage-btn flex flex-col items-center p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition-all cursor-pointer">
+                    <i class="fa-solid fa-truck-plane text-2xl mb-2"></i>
+                    <span class="font-bold text-sm">4. Distribusi</span>
+                </button>
+                <button onclick="selectStage(4)" class="stage-btn col-span-2 sm:col-span-1 flex flex-col items-center p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition-all cursor-pointer">
+                    <i class="fa-solid fa-store text-2xl mb-2"></i>
+                    <span class="font-bold text-sm">5. Konsumen</span>
+                </button>
+            </div>
+
+            <!-- Panel Detail Tahapan -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl transition-all">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div id="stage-badge" class="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 text-xs font-bold rounded-lg uppercase tracking-wider">
+                            Tahap 01 — Hulu (Upstream)
+                        </div>
+                        <h3 id="stage-title" class="text-2xl sm:text-3xl font-extrabold">Pemasok Bahan Baku (Raw Material Supplier)</h3>
+                        <p id="stage-desc" class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            Tahap awal di mana bahan mentah, komponen dasar, atau sumber daya alam dikumpulkan dan dipasok ke fasilitas produksi. Pemilihan supplier yang andal menentukan kualitas produk akhir serta stabilitas harga.
+                        </p>
+                        <div class="pt-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Aktivitas Kunci:</h4>
+                            <ul id="stage-tasks" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-200">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Seleksi & audit vendor</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Negosiasi kontrak pengadaan</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Kontrol kualitas bahan mentah</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Manajemen risiko kelangkaan</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-slate-800 rounded-2xl p-6 border border-slate-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-semibold text-slate-400">Indikator Kinerja (KPI)</span>
+                            <i id="stage-icon" class="fa-solid fa-seedling text-3xl text-blue-400"></i>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="text-xs text-slate-400">Fokus Utama</div>
+                                <div id="stage-kpi-1" class="text-lg font-bold text-white">Kualitas & Ketersediaan Bahan</div>
+                            </div>
+                            <div class="border-t border-slate-700 pt-3">
+                                <div class="text-xs text-slate-400">Teknologi Pendukung</div>
+                                <div id="stage-kpi-2" class="text-sm font-medium text-emerald-400">E-Procurement & Vendor Portal</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulasi Interaktif Tracking Supply Chain -->
+    <section id="simulasi" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 sm:p-10 text-white">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3 py-1 bg-white/15 rounded-full text-xs font-semibold mb-3">SIMULASI INTERAKTIF</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Lacak Pengiriman Rantai Pasok</h2>
+                    <p class="text-blue-100 text-sm sm:text-base">Masukkan nomor resi simulasi atau pilih salah satu kode sampel di bawah untuk melihat transparansi perjalanan barang.</p>
+                </div>
+
+                <!-- Form Input Resi -->
+                <div class="mt-6 flex flex-col sm:flex-row gap-3 max-w-xl">
+                    <input type="text" id="tracking-input" value="SCM-2026-IDN" placeholder="Contoh: SCM-2026-IDN" class="flex-1 px-4 py-3.5 rounded-xl bg-white text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-400/50">
+                    <button onclick="trackShipment()" class="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Lacak Status</span>
+                    </button>
+                </div>
+
+                <!-- Pilihan Sampel Cepat -->
+                <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-blue-200">Coba kode sampel:</span>
+                    <button onclick="setSampleCode('SCM-2026-IDN')" class="px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg font-mono font-semibold transition cursor-pointer">SCM-2026-IDN</button>
+                    <button onclick="setSampleCode('EXP-8841-JKT')" class="px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg font-mono font-semibold transition cursor-pointer">EXP-8841-JKT</button>
+                    <button onclick="setSampleCode('RAW-5510-SBY')" class="px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg font-mono font-semibold transition cursor-pointer">RAW-5510-SBY</button>
+                </div>
+            </div>
+
+            <!-- Hasil Tracking -->
+            <div id="tracking-result" class="p-6 sm:p-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                    <div>
+                        <div class="text-xs font-semibold text-slate-400 uppercase">Nomor Kontainer / Resi</div>
+                        <div id="res-code" class="text-2xl font-extrabold text-slate-900 font-mono">SCM-2026-IDN</div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
+                            <span class="block text-[11px] text-slate-400">Komoditas</span>
+                            <span id="res-item" class="font-bold text-sm text-slate-800">Komponen Elektronik & Baterai</span>
+                        </div>
+                        <div class="bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200">
+                            <span class="block text-[11px] text-emerald-600">Status Saat Ini</span>
+                            <span id="res-status" class="font-bold text-sm text-emerald-700">Dalam Transit ke Hub Distribusi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Perjalanan -->
+                <div id="res-timeline" class="mt-8 space-y-6">
+                    <!-- Diisi secara dinamis lewat JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Teknologi Modern -->
+    <section id="keunggulan" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+                <div>
+                    <span class="text-emerald-400 font-bold text-xs uppercase tracking-widest">Inovasi Digital</span>
+                    <h2 class="text-3xl font-extrabold mt-2">Teknologi Supply Chain 4.0</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">Digitalisasi mengubah rantai pasok tradisional menjadi jaringan cerdas yang prediktif dan tangguh.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-800/60 border border-slate-700 p-6 rounded-2xl">
+                    <i class="fa-solid fa-microchip text-2xl text-blue-400 mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">IoT & Sensor GPS</h3>
+                    <p class="text-slate-400 text-sm">Memantau lokasi armada, suhu ruang pendingin (cold chain), dan kelembapan barang secara langsung.</p>
+                </div>
+                <div class="bg-slate-800/60 border border-slate-700 p-6 rounded-2xl">
+                    <i class="fa-solid fa-brain text-2xl text-emerald-400 mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">AI Demand Forecasting</h3>
+                    <p class="text-slate-400 text-sm">Kecerdasan buatan memprediksi lonjakan permintaan musiman sehingga stok gudang selalu akurat.</p>
+                </div>
+                <div class="bg-slate-800/60 border border-slate-700 p-6 rounded-2xl">
+                    <i class="fa-solid fa-link text-2xl text-purple-400 mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Blockchain Traceability</h3>
+                    <p class="text-slate-400 text-sm">Catatan transaksi yang transparan dan tidak dapat dimanipulasi untuk menjamin keaslian produk.</p>
+                </div>
+                <div class="bg-slate-800/60 border border-slate-700 p-6 rounded-2xl">
+                    <i class="fa-solid fa-robot text-2xl text-amber-400 mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Smart Warehouse</h3>
+                    <p class="text-slate-400 text-sm">Otomatisasi penyortiran barang dan sistem manajemen gudang (WMS) berkecepatan tinggi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                    <i class="fa-solid fa-boxes-stacked text-sm"></i>
+                </div>
+                <span class="font-bold text-white text-lg">LogiChain</span>
+            </div>
+            <p class="text-xs text-center sm:text-left">
+                &copy; 2026 LogiChain Supply Chain Education & Portal. Dibuat untuk visualisasi manajemen rantai pasok modern.
+            </p>
+            <div class="flex gap-4 text-slate-400">
+                <a href="#tentang" class="hover:text-white transition text-xs">Konsep</a>
+                <a href="#alur" class="hover:text-white transition text-xs">Tahapan</a>
+                <a href="#simulasi" class="hover:text-white transition text-xs">Tracking</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-circle-info text-blue-400"></i>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Toggle Menu Mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Data 5 Tahapan Supply Chain
+        const stagesData = [
+            {
+                badge: "Tahap 01 — Hulu (Upstream)",
+                title: "Pemasok Bahan Baku (Raw Material Supplier)",
+                desc: "Tahap awal di mana bahan mentah, komponen dasar, atau sumber daya alam dikumpulkan dan dipasok ke fasilitas produksi. Pemilihan supplier yang andal menentukan kualitas produk akhir serta stabilitas harga.",
+                tasks: [
+                    "Seleksi & audit vendor",
+                    "Negosiasi kontrak pengadaan",
+                    "Kontrol kualitas bahan mentah",
+                    "Manajemen risiko kelangkaan"
+                ],
+                icon: "fa-seedling",
+                kpi1: "Kualitas & Ketersediaan Bahan",
+                kpi2: "E-Procurement & Vendor Portal"
+            },
+            {
+                badge: "Tahap 02 — Produksi (Internal)",
+                title: "Manufaktur & Perakitan (Manufacturing)",
+                desc: "Bahan baku diproses, dirakit, dan diuji menjadi produk jadi. Fokus utama tahap ini adalah efisiensi lini produksi, pengurangan limbah (lean manufacturing), serta penjadwalan kapasitas mesin.",
+                tasks: [
+                    "Perencanaan jadwal produksi (MPS)",
+                    "Pengendalian mutu (Quality Control)",
+                    "Pengemasan standar distribusi",
+                    "Efisiensi biaya produksi"
+                ],
+                icon: "fa-industry",
+                kpi1: "Overall Equipment Effectiveness (OEE)",
+                kpi2: "ERP & Industrial IoT"
+            },
+            {
+                badge: "Tahap 03 — Penyimpanan (Inventory)",
+                title: "Pergudangan & Manajemen Stok (Warehousing)",
+                desc: "Produk jadi disimpan secara terorganisir sebelum didistribusikan. Sistem manajemen gudang memastikan tingkat persediaan optimal agar tidak terjadi penumpukan biaya maupun kekosongan barang.",
+                tasks: [
+                    "Pencatatan stok masuk & keluar",
+                    "Sistem FIFO / FEFO barang",
+                    "Pemindaian barcode & RFID",
+                    "Optimasi tata letak rak gudang"
+                ],
+                icon: "fa-warehouse",
+                kpi1: "Akurasi Inventaris (Inventory Accuracy)",
+                kpi2: "Warehouse Management System (WMS)"
+            },
+            {
+                badge: "Tahap 04 — Hilir (Downstream)",
+                title: "Transportasi & Distribusi (Logistics)",
+                desc: "Mengatur pergerakan barang dari gudang pusat menuju pusat distribusi regional atau mitra ritel menggunakan armada darat, laut, maupun udara dengan rute paling hemat waktu dan bahan bakar.",
+                tasks: [
+                    "Optimasi rute pengiriman",
+                    "Manajemen armada & ekspedisi (3PL)",
+                    "Pelacakan GPS real-time",
+                    "Pengurusan dokumen bea cukai"
+                ],
+                icon: "fa-truck-plane",
+                kpi1: "On-Time In-Full (OTIF)",
+                kpi2: "Transportation Management System (TMS)"
+            },
+            {
+                badge: "Tahap 05 — Titik Akhir (End-User)",
+                title: "Ritel & Konsumen Akhir (Retail & Customer)",
+                desc: "Tahap akhir di mana produk tersedia di toko fisik maupun platform e-commerce untuk dibeli pelanggan. Mencakup pula layanan purna jual dan logistik pengembalian (reverse logistics).",
+                tasks: [
+                    "Pemenuhan pesanan pelanggan",
+                    "Analisis tren permintaan pasar",
+                    "Layanan purna jual & garansi",
+                    "Pengelolaan retur & daur ulang"
+                ],
+                icon: "fa-store",
+                kpi1: "Customer Satisfaction & Fill Rate",
+                kpi2: "Omnichannel POS & CRM"
+            }
+        ];
+
+        // Fungsi Ganti Tahapan
+        function selectStage(index) {
+            const buttons = document.querySelectorAll('.stage-btn');
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = "stage-btn active-stage flex flex-col items-center p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-blue-700 transition-all cursor-pointer shadow-sm";
+                } else {
+                    btn.className = `stage-btn ${i === 4 ? 'col-span-2 sm:col-span-1' : ''} flex flex-col items-center p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 transition-all cursor-pointer`;
+                }
+            });
+
+            const data = stagesData[index];
+            document.getElementById('stage-badge').textContent = data.badge;
+            document.getElementById('stage-title').textContent = data.title;
+            document.getElementById('stage-desc').textContent = data.desc;
+            document.getElementById('stage-kpi-1').textContent = data.kpi1;
+            document.getElementById('stage-kpi-2').textContent = data.kpi2;
+            document.getElementById('stage-icon').className = `fa-solid ${data.icon} text-3xl text-blue-400`;
+
+            const tasksList = document.getElementById('stage-tasks');
+            tasksList.innerHTML = data.tasks.map(task => `
+                <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                    <span>${task}</span>
+                </li>
+            `).join('');
+        }
+
+        // Data Simulasi Resi
+        const shipmentDatabase = {
+            "SCM-2026-IDN": {
+                item: "Komponen Elektronik & Baterai EV",
+                status: "Dalam Transit ke Hub Distribusi",
+                steps: [
+                    { time: "Hari ini, 14:20 WIB", loc: "Hub Logistik Cikarang, Jawa Barat", desc: "Kargo telah dipindai keluar menuju pusat distribusi regional.", done: true, current: true },
+                    { time: "Hari ini, 08:15 WIB", loc: "Pabrik Perakitan Karawang", desc: "Quality control selesai & barang dimuat ke kontainer bersegel IoT.", done: true, current: false },
+                    { time: "Kemarin, 16:40 WIB", loc: "Gudang Bahan Baku Pelabuhan Tanjung Priok", desc: "Bahan baku diterima dari pemasok tier-1 dan diverifikasi sistem WMS.", done: true, current: false },
+                    { time: "Estimasi Besok, 10:00 WIB", loc: "Pusat Ritel & Dealer Bandung", desc: "Jadwal serah terima akhir ke mitra distribusi.", done: false, current: false }
+                ]
+            },
+            "EXP-8841-JKT": {
+                item: "Produk Farmasi Cold-Chain (Suhu 2°C - 8°C)",
+                status: "Terkirim & Diterima (Completed)",
+                steps: [
+                    { time: "Hari ini, 11:05 WIB", loc: "Rumah Sakit Pusat Jakarta", desc: "Paket diterima dengan tanda tangan digital. Suhu stabil di 4.2°C.", done: true, current: true },
+                    { time: "Hari ini, 07:30 WIB", loc: "Armada Berpendingin #09", desc: "Kurir dalam perjalanan menuju titik pengantaran akhir.", done: true, current: false },
+                    { time: "Kemarin, 21:00 WIB", loc: "Cold Storage Warehouse Tangerang", desc: "Pengemasan termal dan validasi batch farmasi selesai.", done: true, current: false }
+                ]
+            },
+            "RAW-5510-SBY": {
+                item: "Biji Kopi Arabika Ekspor (12 Ton)",
+                status: "Proses Bea Cukai Pelabuhan",
+                steps: [
+                    { time: "Hari ini, 17:45 WIB", loc: "Terminal Petikemas Surabaya", desc: "Dokumen ekspor & sertifikat asal barang (COO) sedang diverifikasi.", done: true, current: true },
+                    { time: "Kemarin, 13:10 WIB", loc: "Gudang Sortasi Malang", desc: "Proses grading, pengeringan, dan pengemasan karung goni selesai.", done: true, current: false },
+                    { time: "3 Hari Lalu", loc: "Koperasi Petani Kopi Ijen", desc: "Panen bahan baku dikumpulkan dari pemasok lokal.", done: true, current: false }
+                ]
+            }
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function setSampleCode(code) {
+            document.getElementById('tracking-input').value = code;
+            trackShipment();
+        }
+
+        function trackShipment() {
+            const rawInput = document.getElementById('tracking-input').value.trim().toUpperCase();
+            if (!rawInput) {
+                showToast("Silakan masukkan nomor resi terlebih dahulu.");
+                return;
+            }
+
+            const record = shipmentDatabase[rawInput] || {
+                item: "Kargo Manufaktur Umum (Simulasi Otomatis)",
+                status: "Terjadwal di Gudang Pusat",
+                steps: [
+                    { time: "Baru saja", loc: "Sistem Pusat LogiChain", desc: `Nomor resi ${rawInput} terdaftar dalam antrean pemrosesan gudang.`, done: true, current: true },
+                    { time: "Tahap Berikutnya", loc: "Sortasi & Pengemasan", desc: "Menunggu alokasi armada pengiriman regional.", done: false, current: false }
+                ]
+            };
+
+            document.getElementById('res-code').textContent = rawInput;
+            document.getElementById('res-item').textContent = record.item;
+            document.getElementById('res-status').textContent = record.status;
+
+            const timelineEl = document.getElementById('res-timeline');
+            timelineEl.innerHTML = record.steps.map((step, idx) => `
+                <div class="relative flex gap-4 sm:gap-6">
+                    <!-- Garis vertikal -->
+                    ${idx !== record.steps.length - 1 ? '<div class="absolute left-[15px] top-8 bottom-[-24px] w-0.5 bg-slate-200"></div>' : ''}
+                    
+                    <!-- Titik Status -->
+                    <div class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                        step.current 
+                        ? 'bg-blue-600 text-white ring-4 ring-blue-100' 
+                        : step.done 
+                            ? 'bg-emerald-500 text-white' 
+                            : 'bg-slate-200 text-slate-500'
+                    }">
+                        <i class="fa-solid ${step.current ? 'fa-truck' : step.done ? 'fa-check' : 'fa-clock'} text-xs"></i>
+                    </div>
+
+                    <!-- Konten Step -->
+                    <div class="flex-1 bg-slate-50 p-4 rounded-2xl border ${step.current ? 'border-blue-300 bg-blue-50/40' : 'border-slate-200/80'}">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">${step.loc}</h4>
+                            <span class="text-xs font-semibold text-slate-500">${step.time}</span>
+                        </div>
+                        <p class="text-slate-600 text-xs sm:text-sm">${step.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            showToast(`Menampilkan status rantai pasok untuk ${rawInput}`);
+        }
+
+        // Inisialisasi tampilan awal tracking saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            trackShipment();
+        });
+    </script>
+</body>
+</html>
